@@ -1,0 +1,1917 @@
+/* =========================
+   FONTS
+   ========================= */
+@font-face{
+  font-family:"Brunson Rough";
+  src:url("../fonts/Brunson Rough.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+}
+@font-face{
+  font-family:"Brunson";
+  src:url("../fonts/Brunson.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+}
+@font-face{
+  font-family:"Coolvetica";
+  src:url("../fonts/Coolvetica Rg.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+}
+
+@font-face{
+  font-family:"AerosoldierBasic";
+  src:url("../fonts/AerosoldierBasic_PERSONAL_USE_ONLY.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+}
+@font-face{
+  font-family:"AerosoldierSymbol";
+  src:url("../fonts/AerosoldierSymbol_PERSONAL_USE_ONLY.otf") format("opentype");
+  font-weight:400;
+  font-style:normal;
+}
+
+/* =========================
+   ROOT
+   ========================= */
+:root{
+  --bg-light:#e5e5e5;
+  --bg-dark:#000;
+  --red:#C03A42;
+  --white:#fff;
+  --black:#000;
+}
+
+/* =========================
+   RESET
+   ========================= */
+*,
+*::before,
+*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  padding:0;
+  min-height:100vh;
+  font-family:"Coolvetica", Arial, sans-serif;
+  background:var(--bg-dark);
+  color:var(--white);
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+
+/* =========================
+   LAYOUT
+   ========================= */
+main{ width:100%; }
+
+.section{
+  width:100%;
+  padding:0 60px;
+}
+.full-screen{
+  min-height:100vh;
+  position:relative;
+}
+
+/* =========================
+   HEADER / NAV
+   (barre floue sur toutes les pages)
+   ========================= */
+.main-header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:90px;                /* header un peu plus grand */
+  padding:0 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  z-index:1000;
+
+  background:rgba(229,229,229,.18);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+.logo img{
+  height:100px;               /* logo plus grand */
+  width:auto;
+  display:block;
+}
+
+.main-nav{
+  display:flex;
+  gap:60px;
+  font-size:14px;
+  letter-spacing:.08em;
+}
+
+.nav-link{ color:var(--white); position:relative; }
+.theme-light .nav-link{ color:#000; }
+.nav-link.active{ color:var(--red); }
+
+/* =========================
+   HOME HERO
+   ========================= */
+.home-hero{
+  background:var(--bg-light);
+  color:#0E0E0F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-inner{ margin-top:40px; } /* compense header */
+
+.small-intro{
+  font-size:12px;
+  letter-spacing:.15em;
+  margin:0 0 25px;
+}
+
+.home-hero .hero-title-wrapper{
+  display:flex;
+  width:604px;
+  height:328px;
+  flex-direction:column;
+  justify-content:center;
+  margin:0 auto;
+
+    transform: translate(0px, 0px);
+}
+
+.home-hero .hero-title{
+  color:#0E0E0F;
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:64px;
+  font-weight:400;
+  line-height:normal;
+  margin:0;
+
+  transform: translate(0px, -80px);
+}
+
+
+
+.btn-showreel{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  border-radius:999px;
+  padding:16px 48px;
+  border:2px solid var(--red);
+  color:var(--red);
+  font-size:14px;
+  letter-spacing:.08em;
+  background:transparent;
+  cursor:pointer;
+  margin-top:10px;
+
+  transform: translate(0px, -140px);
+}
+.btn-showreel .btn-play{ font-size:14px; }
+
+/* home bottom */
+.home-bottom-left,
+.home-bottom-center,
+.home-bottom-right{
+  position:absolute;
+  bottom:30px;
+}
+
+.home-bottom-left{
+  left:60px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.home-bottom-center{
+  left:50%;
+  transform:translateX(-50%);
+}
+.home-bottom-right{ right:60px; }
+
+.symbol-circle{
+  width:46px;
+  height:46px;
+  border-radius:999px;
+  border:2px solid var(--red);
+  background:transparent;
+  cursor:pointer;
+  padding:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.symbol-circle.small-circle{
+  width:36px;
+  height:36px;
+}
+
+.symbol-circle .symbol-char{
+  font-family:"AerosoldierSymbol";
+  font-size:18px;
+  font-weight:400;
+  line-height:1;
+  color:var(--red);
+
+  
+}
+
+.btn-outline{
+  padding:10px 30px;
+  border-radius:999px;
+  border:2px solid #000;
+  background:transparent;
+  font-size:12px;
+  letter-spacing:.08em;
+  cursor:pointer;
+  color:#000;
+}
+.theme-dark .btn-outline{
+  border-color:var(--white);
+  color:var(--white);
+}
+.btn-outline.wide{ padding-inline:40px; }
+
+/* =========================
+   QUOTE SCREEN (HOME)
+   ========================= */
+.quote-screen{
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.quote-inner{ max-width:900px; }
+
+.quote-box{
+  display:flex;
+  width:814px;
+  height:452px;
+  flex-direction:column;
+  justify-content:center;
+  margin:0 auto;
+}
+
+.quote-box .big-quote{
+  margin:0;
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:128px;
+  font-weight:400;
+  line-height:80%;
+}
+
+.big-quote .red{ color:var(--red); }
+.big-quote .white{ color:var(--white); }
+
+.quote-box .tagline{
+  display:flex;
+  width:394px;
+  height:50px;
+  flex-direction:column;
+  justify-content:center;
+  transform:rotate(3.8deg);
+  font-family:"AerosoldierBasic";
+  font-size:24px;
+  letter-spacing:1.92px;
+  color:#fff;
+  margin-top:20px;
+  align-self:flex-start;
+}
+
+/* crown */
+.symbol-crown{
+  font-family:"AerosoldierSymbol";
+  font-size:70px;
+  margin-bottom:20px;
+  transform:translate(350px,-100px);
+  color:#fff;
+}
+
+/* =========================
+   HOME – 3 GIF PAGES
+   ========================= */
+.home-project-screen{
+  background:#0E0E0F;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.home-project-card{
+  position:relative;
+  width:min(1180px, 92vw);
+  aspect-ratio:21/9;
+  display:block;
+  text-decoration:none;
+}
+
+.home-project-card{ overflow:visible; }
+.home-project-card > img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:46px;
+}
+
+.home-project-title{
+  position:absolute;
+  top:-55px;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  text-align:center;
+  pointer-events:none;
+  z-index:50;
+
+  color:var(--red);
+  font-family:"Brunson Rough";
+  font-size:clamp(60px, 6vw, 120px);
+  font-weight:400;
+  line-height:80%;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.home-project-bottom-center{
+  position:absolute;
+  left:50%;
+  bottom:34px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:5;
+}
+
+.home-project-bottom-symbol{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  border-radius:999px;
+  border:2px solid var(--red);
+  color:var(--red);
+  font-family:"AerosoldierSymbol";
+  font-size:20px;
+  line-height:1;
+}
+
+/* =========================
+   PROJECTS HERO + TABS + GRID
+   ========================= */
+.projects-hero{
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.projects-quote-wrapper{
+  position:relative;
+  display:flex;
+  width:814px;
+  height:452px;
+  flex-direction:column;
+  justify-content:center;
+  margin:0 auto;
+}
+
+.projects-quote{
+  font-family:"Brunson Rough";
+  font-size:128px;
+  font-weight:400;
+  line-height:80%;
+  text-align:center;
+  margin:0;
+}
+
+.projects-handwritten-overlay{
+  position:absolute;
+  left:-60px;
+  bottom: 70px;
+  display:flex;
+  width:394px;
+  height:107px;
+  flex-direction:column;
+  justify-content:center;
+  transform:rotate(6.5deg);
+  color:#fff;
+  text-align:center;
+  font-family:"AerosoldierBasic";
+  font-size:24px;
+  letter-spacing:1.92px;
+  z-index:5;
+  pointer-events:none;
+}
+
+/* 3 boutons */
+.projects-tabs{
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:250px; /* tu peux baisser/monter ici */
+}
+
+
+/* grid */
+.projects-grid-section{ padding:40px 60px 120px; }
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px;
+}
+.project-item{
+  display:block;
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
+  transform:translateZ(0);
+  transition:.2s ease;
+}
+.project-item img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+.project-item:hover{ transform:translateY(-3px); }
+.project-large{
+  grid-column:1 / -1;
+  height:420px;
+}
+.project-item:not(.project-large){ height:220px; }
+
+/* =========================
+   ABOUT
+   ========================= */
+.about-hero{
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.about-quote-box{
+  width:814px;
+  height:532px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+}
+.about-quote-box .big-quote{
+  margin:0;
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:128px;
+  font-weight:400;
+  line-height:80%;
+}
+.about-tagline{
+  font-family:"AerosoldierBasic";
+  font-size:24px;
+  color:#fff;
+  margin-top:20px;
+  align-self:flex-start;
+}
+
+.about-content{
+  background:#000;
+  padding-top:30px;
+  padding-bottom:120px;
+}
+
+.about-content-inner{
+  max-width:1400px;
+  margin:0 auto;
+  display:flex;
+  gap:80px;
+  align-items:flex-start;
+}
+
+.about-left{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:32px;
+}
+
+.about-apo-img{
+  width:650px;
+  max-width:none;
+  height:auto;
+  transform:rotate(-8deg) scale(1.06);
+  transform-origin:left center;
+}
+
+.about-subtitle{
+  font-family:"Brunson";
+  font-size:30px;
+  letter-spacing:1.6px;
+  margin:0 0 14px;
+  font-weight:400;
+}
+.about-subtitle.red{ color:var(--red); }
+
+.about-personal-projects p{
+  font-size:20px;
+  line-height:1.65;
+  margin:0;
+}
+
+.about-bottom-links{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:43px; /* descendre les chips */
+}
+
+.about-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 16px;
+  border:1.5px solid #fff;
+  border-radius:999px;
+  font-size:14px;
+  color:#fff;
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.chip-icon{
+  width:20px;
+  height:20px;
+  display:block;
+}
+
+.about-chip-discord{
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.about-chip-instagram{
+  border-color:#fff;
+  color:#fff;
+}
+
+.about-right{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  color:#fff;
+}
+
+.about-tag-hand{
+  font-family:"AerosoldierBasic";
+  color:var(--red);
+  font-size:40px;
+  letter-spacing:3.2px;
+  margin:0 0 10px;
+  position:relative;
+  top:30px;
+  transform:rotate(3deg);
+  z-index:2;
+}
+
+.about-title{
+  font-family:"Brunson Rough";
+  font-size:110px;
+  font-weight:400;
+  line-height:.95;
+  margin:0 0 18px;
+  position:relative;
+  left:-30px;
+}
+
+.about-text-block p{
+  font-size:18px;
+  line-height:1.45;
+  margin:0 0 14px;
+  max-width:520px;
+}
+
+.txt-red{ color:var(--red); }
+
+.about-tools-row{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin:22px 0 18px;
+}
+
+.btn-about-tools{
+  border-radius:999px;
+  border:2px solid #fff;
+  background:transparent;
+  padding:12px 26px;
+  font-family:"Coolvetica";
+  font-size:14px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#fff;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.tools-strip{
+  height:70px;
+  width:auto;
+  display:block;
+}
+
+.about-columns{
+  display:flex;
+  gap:110px;
+  margin-top:18px;
+  margin-bottom:24px;
+}
+
+.about-col p,
+.about-formation p{
+  font-size:16px;
+  line-height:1.6;
+  margin:0;
+}
+
+.about-formation{ margin-top:28px; }
+
+.about-website-link-row{
+  margin-top:135px; 
+  display:flex;
+  justify-content:flex-end;
+}
+
+.about-website-link{
+  display:inline-block;
+  border-radius:999px;
+  border:2px solid #fff;
+  padding:12px 22px;
+  font-family:"Coolvetica";
+  font-size:14px;
+  color:#fff;
+  text-align:center;
+  min-width:280px;
+}
+
+/* =========================
+   CONTACT
+   ========================= */
+.contact-hero{
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+}
+
+.contact-hero-inner{
+  max-width:1100px;
+  width:100%;
+  height:100%;
+  margin:0 auto;
+  padding-top:80px;
+  padding-bottom:40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.contact-quote-box{
+  width:814px;
+  height:586px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.contact-big-quote{
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:128px;
+  font-weight:400;
+  line-height:80%;
+  margin:0;
+  transform:translateY(90px); 
+}
+.contact-big-quote .red{ color:var(--red); }
+.contact-big-quote .white{ color:#fff; }
+
+.contact-tagline{
+  font-family:"AerosoldierBasic";
+  font-size:25px;
+  color:#fff;
+  margin-top:16px;
+  align-self:flex-start;
+  position:relative;
+  transform:translateX(160px) translateY(45px) rotate(6deg);
+}
+
+.contact-bottom{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-top:-40px;
+}
+
+.contact-text-box{ flex:0 0 395px; }
+
+.contact-intro{
+  width:395px;
+  color:#fff;
+  font-family:"Coolvetica";
+  font-size:20px;
+  line-height:normal;
+  margin:0;
+  transform:translateY(120px); 
+}
+.contact-intro .txt-red{ color:var(--red); }
+.contact-intro .contact-strong{ font-weight:700; }
+
+.contact-buttons{
+  flex:0 0 320px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-top:10px;
+  transform:translateY(60px); 
+}
+
+.contact-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  padding:10px 40px;
+  font-family:"Coolvetica";
+  font-size:16px;
+  text-transform:lowercase;
+  cursor:pointer;
+}
+.contact-btn-outline{
+  border:2px solid #fff;
+  background:transparent;
+  color:#fff;
+}
+.contact-btn-red{
+  border:2px solid var(--red);
+  background:transparent;
+  color:var(--red);
+}
+
+/* =========================
+   END SCREEN (MADEBYAPO)
+   ========================= */
+.apo-end-screen{ background:#000; }
+
+.apo-end-inner{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.apo-end-top-left{
+  position:absolute;
+  top:100px;
+  left:28px;
+  font-size:14px;
+  line-height:1.2;
+  color:#fff;
+  transform: translateX(-24px) translateY(-15px);
+}
+
+.apo-end-top-right{
+  position:absolute;
+  top:100px;
+  right:28px;
+  font-size:14px;
+  line-height:1.2;
+  color:#fff;
+  text-align:right;
+  transform: translateX(28px);
+}
+
+.apo-end-center{
+  width:814px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.apo-title{
+  color:var(--red);
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:96px;
+  font-weight:400;
+  margin:0;
+}
+
+.apo-subtag{
+  transform:rotate(-3deg);
+  color:#fff;
+  text-align:center;
+  font-family:"AerosoldierBasic";
+  font-size:24px;
+  letter-spacing:1.92px;
+  margin-top:-56px;
+  margin-bottom:18px;
+  transform: translateY(24px) translateX(100px) rotate(-3deg);
+ 
+ 
+}
+
+.apo-cloud{
+  width:604px;
+  height:361px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.apo-row{
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:8px;
+  margin:3px 0;
+}
+
+.apo-word.big{
+  font-family:"Brunson Rough";
+  font-size:48px;
+  font-weight:400;
+  line-height:108.775%;
+  letter-spacing:.96px;
+}
+.apo-word.small{
+  font-family:"Brunson";
+  font-size:20px;
+  font-weight:400;
+  line-height:108.775%;
+  letter-spacing:.4px;
+}
+.apo-word.red{ color:var(--red); }
+.apo-word.white{ color:#fff; }
+.apo-word.link{ cursor:pointer; }
+
+.apo-end-bottom-left{
+  position:absolute;
+  left:28px;
+  bottom:28px;
+}
+
+.apo-end-bottom-right{
+  position:absolute;
+  right:28px;
+  bottom:28px;
+}
+
+.corner-circle{
+  width:44px;
+  height:44px;
+  border-radius:999px;
+  border:2px solid var(--red);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.corner-circle-icon{
+  font-family:"AerosoldierSymbol";
+  font-size:22px;
+  color:var(--red);
+  line-height:1;
+  display:block;
+}
+
+/* =========================
+   REVEAL
+   ========================= */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .8s ease-out, transform .8s ease-out;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width:1100px){
+  .section{ padding:0 24px; }
+  .projects-grid{ grid-template-columns:repeat(2, 1fr); }
+  .project-large{ height:360px; }
+  .about-apo-img{ width:420px; }
+  .about-title{ font-size:72px; }
+}
+
+@media (max-width:768px){
+  .main-header{ padding:0 20px; height:84px; }
+  .logo img{ height:84px; }
+  .main-nav{ gap:20px; font-size:12px; }
+  .home-bottom-left{ left:20px; }
+  .home-bottom-right{ right:20px; }
+  .quote-box{ width:100%; height:auto; }
+  .quote-box .big-quote{ font-size:64px; }
+  .projects-quote{ font-size:64px; }
+  .about-content-inner{ flex-direction:column; gap:40px; }
+  .about-apo-img{ width:360px; }
+  .about-columns{ flex-direction:column; gap:18px; }
+  .projects-grid{ grid-template-columns:1fr; }
+  .project-large{ height:280px; }
+  .project-item:not(.project-large){ height:220px; }
+}
+
+@media (max-width:520px){
+  .home-project-card > img{ border-radius:26px; }
+  .home-project-title{ top:4px; font-size:42px; }
+}
+
+/* =========================
+   HOME + HEADER (EXACT ALIGN)
+   ========================= */
+
+/* Home background */
+.home-page{
+  background: #e5e5e5;
+  color: #0e0e0f;
+}
+
+/* Header (commun) */
+.main-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  height: 90px;
+  padding: 0 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent; 
+}
+
+.logo img{
+  height: 54px;   
+  width: auto;
+  display: block;
+}
+
+/* Nav */
+.main-nav{
+  display: flex;
+  align-items: center;
+  gap: 70px;         
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+
+.nav-link{
+  color: #ffffff; 
+  text-decoration: none;
+}
+
+.home-page .nav-link{
+  color: #ffffff; 
+}
+
+.nav-link.active{
+  color: #C03A42;
+}
+
+/* =========================
+   SYMBOL FONT (IMPORTANT)
+   ========================= */
+.symbol-circle .symbol-char,
+.symbol-crown .symbol-char{
+  font-family: "AerosoldierSymbol", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  display: inline-block;
+
+  transform: translate(-350px, 0px);
+}
+
+
+/* =========================
+   HERO HOME (1er screen)
+   ========================= */
+.home-hero{
+  background: #e5e5e5;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding-top: 90px; 
+  position: relative;
+}
+
+.hero-inner{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.small-intro{
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .15em;
+  margin: 0 0 22px 0;
+  color: #0e0e0f;
+}
+
+.hero-title-wrapper{
+  width: 604px;          
+  display: flex;
+  justify-content: center;
+}
+
+.hero-title{
+  font-family: "Brunson Rough", Arial, sans-serif;
+  font-size: 64px;
+  line-height: 1.05;
+  margin: 0 0 26px 0;
+  color: #0e0e0f;
+}
+
+/* bouton showreel */
+.btn-showreel{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border-radius: 999px;
+  padding: 14px 44px;
+  border: 2px solid #C03A42;
+
+  color: #C03A42;
+  background: transparent;
+
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+.btn-showreel .btn-play{
+  font-size: 14px;
+}
+
+/* =========================
+   HOME BOTTOM (symétrique)
+   ========================= */
+.home-bottom-left,
+.home-bottom-center,
+.home-bottom-right{
+  position: absolute;
+  bottom: 40px; 
+}
+
+.home-bottom-left{
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-bottom-center{
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.home-bottom-right{
+  right: 60px;
+}
+
+/* Cercles symboles */
+.symbol-circle{
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2px solid #C03A42;
+  background: transparent;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.symbol-circle .symbol-char{
+  font-size: 18px;
+  color: #C03A42;
+}
+
+/* bouton outline */
+.btn-outline{
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 2px solid #0e0e0f;
+  background: transparent;
+
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #0e0e0f;
+  cursor: pointer;
+}
+
+/* copyright */
+.copyright{
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 14px;
+  color: #0e0e0f;
+}
+
+/* =========================
+   QUOTE SCREEN (2e screen)
+   ========================= */
+.quote-screen{
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.quote-inner{
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Couronne centrée au-dessus */
+.symbol-crown{
+  margin-bottom: 18px;
+}
+
+.symbol-crown .symbol-char{
+  font-size: 70px;
+  color: #fff;
+}
+
+/* Bloc quote centré */
+.quote-box{
+  width: 814px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quote-box .big-quote{
+  text-align: center;
+  font-family: "Brunson Rough", Arial, sans-serif;
+  font-size: 128px;
+  line-height: 0.80;
+  margin: 0;
+}
+
+.quote-box .big-quote .red{ color: #C03A42; }
+.quote-box .big-quote .white{ color: #fff; }
+
+.quote-box .tagline{
+  width: 394px;
+  height: 50px;
+  margin-top: 18px;
+  align-self: flex-start;
+
+  font-family: "AerosoldierBasic", Arial, sans-serif;
+  font-size: 24px;
+  letter-spacing: 1.92px;
+  transform: rotate(3.8deg);
+  color: #fff;
+}
+
+/* =========================
+   RESPONSIVE (sans casser la symétrie)
+   ========================= */
+@media (max-width: 980px){
+  .main-header{ padding: 0 24px; }
+  .home-bottom-left{ left: 24px; }
+  .home-bottom-right{ right: 24px; }
+  .main-nav{ gap: 28px; }
+
+  .hero-title-wrapper{ width: 92vw; }
+  .hero-title{ font-size: 52px; }
+
+  .quote-box{ width: 92vw; }
+  .quote-box .big-quote{ font-size: 88px; }
+}
+
+@media (max-width: 600px){
+  .main-header{ height: 80px; }
+  .home-hero{ padding-top: 80px; }
+  .hero-title{ font-size: 44px; }
+  .btn-outline{ padding: 0 18px; }
+  .quote-box .big-quote{ font-size: 64px; }
+}
+
+.hero-title-wrapper{
+  display:flex;
+  width:604px;
+  height:328px;
+  flex-direction:column;
+  justify-content:center;
+  margin:0 auto;
+}
+
+.hero-title{
+  color:#0E0E0F;
+  text-align:center;
+  font-family:"Brunson Rough";
+  font-size:64px;
+  font-style:normal;
+  font-weight:400;
+  line-height:normal;
+  margin:0;
+}
+
+
+.home-page{
+  background: #e5e5e5;
+  color: #0e0e0f;
+}
+
+
+.home-page .main-header{
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: 90px;
+  padding: 0 60px;
+}
+
+
+.home-page .nav-link{
+  color: #ffffff !important;
+}
+.home-page .nav-link.active{
+  color: #C03A42 !important;
+}
+
+/* Logo taille/position */
+.home-page .logo img{
+  height: 54px;
+  width: auto;
+}
+
+/* HERO */
+.home-page .home-hero{
+  background: #e5e5e5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 90px; 
+  position: relative;
+}
+
+.home-page .hero-inner{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* petit texte */
+.home-page .small-intro{
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .15em;
+  margin: 0 0 22px 0;
+  color: #0e0e0f;
+
+
+  transform: translate(0px, 0px);
+}
+
+/* titre bloc figma */
+.home-page .hero-title-wrapper{
+  display: flex;
+  width: 604px;
+  height: 328px;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+
+  
+  transform: translate(0px, 0px);
+}
+
+.home-page .hero-title{
+  font-family: "Brunson Rough", Arial, sans-serif;
+  font-size: 64px;
+  line-height: 1.05;
+  margin: 0 0 26px 0;
+  color: #0e0e0f;
+
+  
+  transform: translate(0px, -60px);
+}
+
+/* bouton showreel */
+.home-page .btn-showreel{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 999px;
+  padding: 14px 44px;
+  border: 2px solid #C03A42;
+  color: #C03A42;
+  background: transparent;
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-decoration: none;
+
+ 
+  transform: translate(0px, -120px);
+}
+
+.home-page .home-bottom-left,
+.home-page .home-bottom-center,
+.home-page .home-bottom-right{
+  position: absolute;
+  bottom: 40px; 
+}
+
+.home-page .home-bottom-left{
+  left: 60px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+
+  transform: translate(0px, 0px);
+}
+
+.home-page .home-bottom-center{
+  left: 50%;
+  transform: translateX(-50%);
+
+}
+
+.home-page .home-bottom-right{
+  right: 60px;
+
+  transform: translate(0px, 0px);
+}
+
+/* cercle symbole */
+.home-page .symbol-circle{
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2px solid #C03A42;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.home-page .symbol-circle .symbol-char{
+  font-family: "AerosoldierSymbol", Arial, sans-serif !important;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  color: #C03A42;
+  display: inline-block;
+
+  
+  transform: translate(0px, 0px);
+}
+
+/* bouton "WHAT DID I MISS ?" */
+.home-page .btn-outline{
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 2px solid #0e0e0f;
+  background: transparent;
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #0e0e0f;
+  cursor: pointer;
+
+ 
+  transform: translate(0px, 0px);
+}
+
+/* copyright */
+.home-page .copyright{
+  font-family: "Coolvetica", Arial, sans-serif;
+  font-size: 14px;
+  color: #0e0e0f;
+
+  
+  transform: translate(0px, 0px);
+}
+
+/* =========================
+   QUOTE SCREEN — HOME
+========================= */
+.home-page .quote-screen{
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-page .quote-inner{
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* crown */
+.home-page .symbol-crown{
+  margin-bottom: 18px;
+
+
+  transform: translate(0px, -69px);
+}
+
+.home-page .symbol-crown .symbol-char{
+  font-family: "AerosoldierSymbol", Arial, sans-serif !important;
+  font-size: 70px;
+  line-height: 1;
+  color: #fff;
+
+  
+  transform: translate(0px, 0px);
+}
+
+/* bloc quote */
+.home-page .quote-box{
+  width: 814px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  
+  transform: translate(0px, 0px);
+}
+
+.home-page .quote-box .big-quote{
+  text-align: center;
+  font-family: "Brunson Rough", Arial, sans-serif;
+  font-size: 128px;
+  line-height: 0.80;
+  margin: 0;
+}
+
+.home-page .quote-box .tagline{
+  width: 394px;
+  height: 50px;
+  margin-top: 18px;
+  align-self: flex-start;
+  font-family: "AerosoldierBasic", Arial, sans-serif;
+  font-size: 24px;
+  letter-spacing: 1.92px;
+  transform: rotate(3.8deg);
+  color: #fff;
+
+  
+}
+
+
+.apo-end-bottom-left{
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+
+  /* ✅ ligne de réglage */
+  transform: translate(0px, 0px);
+}
+
+.btn-who{
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.main-header .logo img{
+  height: 72px;   
+  width: auto;
+}
+
+
+
+.main-header{
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important; 
+}
+
+
+
+.projects-hero{
+  background: #000;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+
+.projects-quote-wrapper{
+  width: 814px;
+  height: 452px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+ 
+  transform: translate(0px, 100px); 
+}
+
+/* texte principal */
+.projects-quote{
+  margin: 0;
+  text-align: center;
+
+  font-family: "Brunson Rough";
+  font-size: 128px;
+  font-weight: 400;
+  line-height: 80%;
+
+ 
+  transform: translate(0px, 0px); 
+}
+
+/* couleurs */
+.projects-quote .red{
+  color: #C03A42;
+}
+
+.projects-quote .white{
+  color: #FFFFFF;
+}
+
+
+.about-page .about-content{
+  background:#000;
+  padding-top: 140px;  
+  padding-bottom: 110px;
+}
+
+.about-page .about-content-inner{
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr; 
+  column-gap: 140px;
+  align-items: start;
+}
+
+
+.about-page .about-left{
+  display:flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+.about-page .about-apo-img{
+  width: 720px;
+  max-width: none;
+  height: auto;
+  transform: rotate(-10deg);
+  transform-origin: left top;
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+
+.about-page .about-personal-projects{
+  margin-top: 80px;
+  margin-left: 40px;
+}
+
+.about-page .about-personal-projects .about-subtitle{
+  font-size: 26px;
+  letter-spacing: 1.6px;
+  margin: 0 0 16px 0;
+}
+
+.about-page .about-personal-projects p{
+  font-size: 25px;     
+  line-height: 1.25;
+  margin: 0;
+}
+
+
+.about-page .about-bottom-links{
+  margin-top: 70px;
+  margin-left: 40px;
+  display:flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items:center;
+}
+
+.about-page .about-chip{
+  height: 54px;
+  padding: 0 22px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  font-size: 18px;
+  display:inline-flex;
+  align-items:center;
+  gap: 12px;
+}
+
+.about-page .chip-icon{
+  width: 22px;
+  height: 22px;
+}
+
+.about-page .about-chip-discord{
+  border-color: var(--red);
+  color: var(--red);
+}
+
+
+.about-page .about-right{
+  width: 760px;       
+  max-width: 760px;
+}
+
+
+.about-page .about-tag-hand{
+  font-family: "AerosoldierBasic";
+  font-size: 48px;
+  color: var(--red);
+  margin: 0 0 6px 0;
+  transform: rotate(0deg) translateY(0px);
+}
+
+
+.about-page .about-title{
+  font-family: "Brunson Rough";
+  font-size: 120px;
+  line-height: 0.9;
+  margin: 0 0 22px 0;
+
+  text-align: left;
+  transform: translate(30px, 0px);
+}
+
+
+.about-page .about-text-block p{
+  font-size: 25px;    
+  line-height: 1.35;
+  margin: 0 0 18px 0;
+  max-width: 720px;
+}
+
+
+.about-page .about-tools-row{
+  display:flex;
+  align-items:center;
+  gap: 28px;
+  margin: 28px 0 34px 0;
+}
+
+.about-page .btn-about-tools{
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: transparent;
+  color:#fff;
+  font-size: 16px;
+  letter-spacing: .12em;
+}
+
+.about-page .tools-strip{
+  height: 70px;
+  width: auto;
+}
+
+
+.about-page .about-columns{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  margin-top: 10px;
+}
+
+.about-page .about-subtitle{
+  font-size: 26px;
+  letter-spacing: 1.6px;
+  margin: 0 0 14px 0;
+}
+
+.about-page .about-col p{
+  font-size: 25px;  
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Formation */
+.about-page .about-formation{
+  margin-top: 40px;
+}
+
+.about-page .about-formation p{
+  font-size: 25px;  
+  line-height: 1.25;
+  margin: 0;
+}
+
+.about-page .about-website-link-row{
+  margin-top: 70px;
+  display:flex;
+  justify-content: flex-end;
+}
+
+.about-page .about-website-link{
+  min-width: 520px;
+  height: 58px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  font-size: 18px;
+}
+
+
+@media (max-width: 1200px){
+  .about-page .about-content-inner{
+    grid-template-columns: 1fr;
+    row-gap: 60px;
+  }
+  .about-page .about-right{
+    width: 100%;
+    max-width: 900px;
+  }
+  .about-page .about-apo-img{
+    width: min(720px, 92vw);
+  }
+  .about-page .about-website-link{
+    min-width: 320px;
+    width: 100%;
+  }
+}
+
+
+.about-page .about-personal-projects,
+.about-page .about-bottom-links{
+  transform: translateY(-70px); 
+}
+
+.contact-arrow-symbol{
+  font-family: "AerosoldierSymbol", Arial, sans-serif !important;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  display: inline-block;
+
+  transform: translate(0px, 50px);
+}
+
+
+.apo-end-top-right{
+  position: absolute;
+  top: 100px;        
+  right: 28px;       
+  text-align: right;
+  max-width: 420px;
+}
+
+.apo-end-top-right p{
+  margin: 0;
+  font-family: "Coolvetica", Arial, sans-serif;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.apo-end-top-right .red{
+  color: var(--red);
+}
+
+
+.projects-category-title{
+  width: 100%;
+  text-align: center;
+
+  font-family: "Brunson Rough", Arial, sans-serif;
+  font-size: clamp(80px, 10vw, 160px);
+  font-weight: 400;
+  line-height: 0.9;
+
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+
+  margin: 0 0 80px 0; 
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 100px;  
+margin-bottom: 100px; 
+}
+
+
+.main-header .logo img{
+  height: 110px;      
+  width: auto;
+}
+
+
+.about-tagline-overlay{
+  position: absolute;
+
+  
+  left: 60px;      
+  bottom: 80px;    
+
+  /* ✍️ STYLE TEXTE */
+  font-family: "AerosoldierBasic", Arial, sans-serif;
+  font-size: 26px;         
+  font-weight: 400;
+  letter-spacing: 1.9px;
+  color: #ffffff;
+
+  
+  transform: rotate(6deg);
+
+  
+  z-index: 5;
+
+  
+  pointer-events: none;
+
+  white-space: nowrap;
+}
+
+/* FORCE SIZE tools logos */
+.about-page img.tools-strip{
+  height: 140px !important;  
+  width: auto !important;
+  max-width: none !important;
+  display: block;
+}
+
